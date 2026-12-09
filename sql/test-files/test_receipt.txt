@@ -1,0 +1,6 @@
+HIGH PLAINS STATE UNIVERSITY - PAYMENT RECEIPT
+(Fictional sample document for testing extra claims)
+
+This receipt covers every course on the test claim.
+All tuition and mandatory fees listed on the claim were paid in full.
+Balance due: $0.00
