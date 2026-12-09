@@ -1,0 +1,12 @@
+HIGH PLAINS STATE UNIVERSITY - PAYMENT RECEIPT
+(Fictional sample document for testing)
+
+Student: Jordan Ellis        Term: Fall 2026
+
+DATA 3310  Data Analytics         Tuition   $2,100.00
+MGMT 3320  Project Management     Tuition   $1,450.00
+MGMT 3320  Project Management     Mandatory course fee  $150.00
+
+Total charges:   $3,700.00
+Total paid:      $3,700.00   Paid in full on 08/21/2026
+Balance due:     $0.00

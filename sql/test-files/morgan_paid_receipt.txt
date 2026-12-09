@@ -1,0 +1,10 @@
+HIGH PLAINS STATE UNIVERSITY - PAYMENT RECEIPT
+(Fictional sample document for testing)
+
+Student: Morgan Shaw         Term: Fall 2026
+
+ENGL 3310  Technical Writing      Tuition   $1,700.00
+
+Total charges:   $1,700.00
+Total paid:      $1,700.00   Paid in full on 08/22/2026
+Balance due:     $0.00
