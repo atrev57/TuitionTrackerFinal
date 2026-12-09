@@ -33,18 +33,18 @@ prompt APPLICATION 168405 - Tuition Tracker
 -- Application Export:
 --   Application:     168405
 --   Name:            Tuition Tracker
---   Date and Time:   03:45 Wednesday December 9, 2026
+--   Date and Time:   04:41 Wednesday December 9, 2026
 --   Exported By:     ARTREVINO4@BUFFS.WTAMU.EDU
 --   Flashback:       0
 --   Export Type:     Application Export
---     Pages:                     10
---       Items:                   23
---       Computations:             2
---       Validations:              4
---       Processes:               17
---       Regions:                 24
---       Buttons:                 15
---       Dynamic Actions:          1
+--     Pages:                     11
+--       Items:                   26
+--       Computations:             3
+--       Validations:              5
+--       Processes:               22
+--       Regions:                 34
+--       Buttons:                 19
+--       Dynamic Actions:          2
 --     Shared Components:
 --       Logic:
 --         Items:                  1
@@ -53,7 +53,7 @@ prompt APPLICATION 168405 - Tuition Tracker
 --       Navigation:
 --         Lists:                  2
 --         Breadcrumbs:            1
---           Entries:              8
+--           Entries:              9
 --       Security:
 --         Authentication:         1
 --         Authorization:          5
@@ -110,12 +110,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'Tuition Tracker'
 ,p_created_on=>wwv_flow_imp.dz('20261208162546Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261209033824Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261209043559Z')
 ,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
-,p_last_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_last_updated_by=>'RCHEN@EXAMPLE.COM'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461383162547
-,p_version_scn=>'15868154278105'
+,p_version_scn=>'15868181324061'
 ,p_print_server_type=>'INSTANCE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
@@ -1136,7 +1136,7 @@ wwv_flow_imp_shared.create_menu(
 ,p_name=>'Breadcrumb'
 ,p_static_id=>'breadcrumb'
 ,p_created_on=>wwv_flow_imp.dz('20261208162546Z')
-,p_updated_on=>wwv_flow_imp.dz('20261209024347Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035607Z')
 ,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
 ,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
 );
@@ -1215,6 +1215,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_page_id=>9
 ,p_created_on=>wwv_flow_imp.dz('20261208184831Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261208184831Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(22131312239616398433)
+,p_short_name=>'Review Claim'
+,p_static_id=>'review-claim'
+,p_link=>'f?p=&APP_ID.:8:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>8
+,p_created_on=>wwv_flow_imp.dz('20261209035607Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035607Z')
 ,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
 ,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
 );
@@ -4582,11 +4593,258 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(21962365078115653589)
 ,p_protection_level=>'C'
-,p_page_component_map=>'11'
+,p_page_component_map=>'18'
 ,p_created_on=>wwv_flow_imp.dz('20261208184739Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261208184801Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261209043559Z')
 ,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
-,p_last_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_last_updated_by=>'RCHEN@EXAMPLE.COM'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(22125852365645156112)
+,p_plug_name=>'AllClaims'
+,p_static_id=>'allclaims'
+,p_title=>'All Claims'
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2103954283454391425
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT c.claim_id,',
+'       e.employee_id,',
+'       e.first_name || '' '' || e.last_name     AS employee,',
+'       e.department,',
+'       m.first_name || '' '' || m.last_name     AS manager,',
+'       c.academic_term,',
+'       INITCAP(REPLACE(c.status, ''_'', '' ''))   AS status,',
+'       tr_workflow.claimed_amount(c.claim_id) AS amount_requested,',
+'       c.approved_amount,',
+'       c.submitted_date',
+'  FROM claim c',
+'  JOIN employee e      ON e.employee_id = c.employee_id',
+'  LEFT JOIN employee m ON m.employee_id = e.manager_id',
+' WHERE c.status <> ''DRAFT'''))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'All Claims'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043559Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'RCHEN@EXAMPLE.COM'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(22125852407586156113)
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'C'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_detail_link=>'f?p=&APP_ID.:8:&SESSION.::&DEBUG.:8:P8_CLAIM_ID:#CLAIM_ID#'
+,p_internal_uid=>22125852407586156113
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043559Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'RCHEN@EXAMPLE.COM'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125853047671156119)
+,p_db_column_name=>'ACADEMIC_TERM'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Academic Term'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125853298122156121)
+,p_db_column_name=>'AMOUNT_REQUESTED'
+,p_display_order=>80
+,p_column_identifier=>'H'
+,p_column_label=>'Amount Requested'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_format_mask=>'FML999G999G990D00'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035512Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125853309037156122)
+,p_db_column_name=>'APPROVED_AMOUNT'
+,p_display_order=>90
+,p_column_identifier=>'I'
+,p_column_label=>'Approved Amount'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_format_mask=>'FML999G999G990D00'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035512Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125852582025156114)
+,p_db_column_name=>'CLAIM_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Claim Id'
+,p_column_type=>'NUMBER'
+,p_display_text_as=>'HIDDEN_ESCAPE_SC'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035512Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125852836523156117)
+,p_db_column_name=>'DEPARTMENT'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Department'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125852722362156116)
+,p_db_column_name=>'EMPLOYEE'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Employee'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125852609184156115)
+,p_db_column_name=>'EMPLOYEE_ID'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Employee Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125852960150156118)
+,p_db_column_name=>'MANAGER'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Manager'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125853159041156120)
+,p_db_column_name=>'STATUS'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Status'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(22125853408270156123)
+,p_db_column_name=>'SUBMITTED_DATE'
+,p_display_order=>100
+,p_column_identifier=>'J'
+,p_column_label=>'Submitted Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_format_mask=>'Mon DD, YYYY'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035317Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035512Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(22142957693851943239)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'primary'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'CLAIM_ID:EMPLOYEE_ID:EMPLOYEE:DEPARTMENT:MANAGER:ACADEMIC_TERM:STATUS:AMOUNT_REQUESTED:APPROVED_AMOUNT:SUBMITTED_DATE'
+,p_created_on=>wwv_flow_imp.dz('20261209043559Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043559Z')
+,p_created_by=>'RCHEN@EXAMPLE.COM'
+,p_updated_by=>'RCHEN@EXAMPLE.COM'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(22012763528969413266)
@@ -4603,6 +4861,1467 @@ wwv_flow_imp_page.create_page_plug(
 ,p_menu_template_id=>4075790987805660140
 ,p_created_on=>wwv_flow_imp.dz('20261208184739Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261208184739Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(22125851610822156105)
+,p_name=>'WaitingforHR'
+,p_static_id=>'waitingforhr'
+,p_title=>'Waiting for HR Review'
+,p_template=>4075786578761660127
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT c.claim_id,',
+'       e.first_name || '' '' || e.last_name     AS employee,',
+'       e.department,',
+'       c.academic_term,',
+'       tr_workflow.claimed_amount(c.claim_id) AS amount_requested,',
+'       c.submitted_date',
+'  FROM claim c',
+'  JOIN employee e ON e.employee_id = c.employee_id',
+' WHERE c.status = ''PENDING_HR''',
+' ORDER BY c.submitted_date'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209035018Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035237Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125852069474156109)
+,p_query_column_id=>4
+,p_column_alias=>'ACADEMIC_TERM'
+,p_column_display_sequence=>40
+,p_column_heading=>'Academic Term'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209035018Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125852131663156110)
+,p_query_column_id=>5
+,p_column_alias=>'AMOUNT_REQUESTED'
+,p_column_display_sequence=>50
+,p_column_heading=>'Amount Requested'
+,p_column_format=>'FML999G999G990D00'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209035219Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125851777460156106)
+,p_query_column_id=>1
+,p_column_alias=>'CLAIM_ID'
+,p_column_display_sequence=>10
+,p_column_link=>'f?p=&APP_ID.:8:&SESSION.::&DEBUG.:8:P8_CLAIM_ID:#CLAIM_ID#'
+,p_column_linktext=>'Review'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209035157Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125851957461156108)
+,p_query_column_id=>3
+,p_column_alias=>'DEPARTMENT'
+,p_column_display_sequence=>30
+,p_column_heading=>'Department'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209035018Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125851842165156107)
+,p_query_column_id=>2
+,p_column_alias=>'EMPLOYEE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Employee'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209035018Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125852254223156111)
+,p_query_column_id=>6
+,p_column_alias=>'SUBMITTED_DATE'
+,p_column_display_sequence=>60
+,p_column_heading=>'Submitted Date'
+,p_column_format=>'Mon DD, YYYY'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209035237Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+end;
+/
+prompt --application/pages/page_00008
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>8
+,p_name=>'Review Claim'
+,p_alias=>'REVIEW-CLAIM'
+,p_step_title=>'Review Claim'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(21962365078115653589)
+,p_protection_level=>'C'
+,p_page_component_map=>'21'
+,p_created_on=>wwv_flow_imp.dz('20261209035607Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261209043432Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_last_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(22125855162719156140)
+,p_name=>'AllowanceCheck'
+,p_static_id=>'allowancecheck'
+,p_title=>'AllowanceCheck'
+,p_template=>4075786578761660127
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-AVPList--leftAligned'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT TO_CHAR(tr_workflow.claimed_amount(:P8_CLAIM_ID),       ''FML999G999G990D00'') AS amount_requested,',
+'       TO_CHAR(tr_workflow.eligible_amount(:P8_CLAIM_ID),      ''FML999G999G990D00'') AS eligible_costs,',
+'       tr_workflow.benefit_year(:P8_CLAIM_ID)                                       AS benefit_year,',
+'       TO_CHAR(tr_workflow.term_remaining(:P8_CLAIM_ID),       ''FML999G999G990D00'') AS term_allowance_left,',
+'       TO_CHAR(tr_workflow.year_remaining(:P8_CLAIM_ID),       ''FML999G999G990D00'') AS annual_allowance_left,',
+'       TO_CHAR(tr_workflow.calc_approved_amount(:P8_CLAIM_ID), ''FML999G999G990D00'') AS amount_to_approve',
+'  FROM dual'))
+,p_ajax_enabled=>'Y'
+,p_ajax_items_to_submit=>'P8_CLAIM_ID'
+,p_lazy_loading=>false
+,p_query_row_template=>2103943081508282569
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209040549Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040550Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855272894156141)
+,p_query_column_id=>1
+,p_column_alias=>'AMOUNT_REQUESTED'
+,p_column_display_sequence=>10
+,p_column_heading=>'Amount Requested'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040549Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855708720156146)
+,p_query_column_id=>6
+,p_column_alias=>'AMOUNT_TO_APPROVE'
+,p_column_display_sequence=>60
+,p_column_heading=>'Amount To Approve'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040550Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855668706156145)
+,p_query_column_id=>5
+,p_column_alias=>'ANNUAL_ALLOWANCE_LEFT'
+,p_column_display_sequence=>50
+,p_column_heading=>'Annual Allowance Left'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040549Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855444378156143)
+,p_query_column_id=>3
+,p_column_alias=>'BENEFIT_YEAR'
+,p_column_display_sequence=>30
+,p_column_heading=>'Benefit Year'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040549Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855321694156142)
+,p_query_column_id=>2
+,p_column_alias=>'ELIGIBLE_COSTS'
+,p_column_display_sequence=>20
+,p_column_heading=>'Eligible Costs'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040549Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855589925156144)
+,p_query_column_id=>4
+,p_column_alias=>'TERM_ALLOWANCE_LEFT'
+,p_column_display_sequence=>40
+,p_column_heading=>'Term Allowance Left'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040549Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(22131311661295398417)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(21956611040005256397)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261209035607Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209035607Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(22135806118342464701)
+,p_plug_name=>'Courses'
+,p_static_id=>'courses'
+,p_title=>'Courses'
+,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2103954283454391425
+,p_plug_display_sequence=>50
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT course_id, claim_id, course_code, course_title, tuition_paid,',
+'       mandatory_fees_paid, grade, is_pass_fail, is_eligible',
+'  FROM course',
+' WHERE claim_id = :P8_CLAIM_ID'))
+,p_plug_source_type=>'NATIVE_IG'
+,p_ajax_items_to_submit=>'P8_CLAIM_ID'
+,p_plug_display_condition_type=>'VAL_OF_ITEM_IN_COND_EQ_COND2'
+,p_plug_display_when_condition=>'P8_IS_PENDING'
+,p_plug_display_when_cond2=>'Y'
+,p_plug_read_only_when_type=>'VAL_OF_ITEM_IN_COND_EQ_COND2'
+,p_plug_read_only_when=>'P8_IS_PENDING'
+,p_plug_read_only_when2=>'N'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Courses'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_created_on=>wwv_flow_imp.dz('20261209040751Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209041419Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135807284387464712)
+,p_name=>'APEX$ROW_ACTION'
+,p_session_state_data_type=>'VARCHAR2'
+,p_item_type=>'NATIVE_ROW_ACTION'
+,p_display_sequence=>20
+,p_updated_on=>wwv_flow_imp.dz('20261209040850Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135807319250464713)
+,p_name=>'APEX$ROW_SELECTOR'
+,p_session_state_data_type=>'VARCHAR2'
+,p_item_type=>'NATIVE_ROW_SELECTOR'
+,p_display_sequence=>10
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'enable_multi_select', 'Y',
+  'hide_control', 'N',
+  'show_select_all', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261209040850Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806466713464704)
+,p_name=>'CLAIM_ID'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'CLAIM_ID'
+,p_data_type=>'NUMBER'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_HIDDEN'
+,p_heading=>'Claim Id'
+,p_display_sequence=>40
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'Y')).to_clob
+,p_use_as_row_header=>false
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041017Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806500192464705)
+,p_name=>'COURSE_CODE'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'COURSE_CODE'
+,p_data_type=>'VARCHAR2'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_TEXT_FIELD'
+,p_heading=>'Course Code'
+,p_heading_alignment=>'LEFT'
+,p_display_sequence=>50
+,p_value_alignment=>'LEFT'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'trim_spaces', 'BOTH')).to_clob
+,p_is_required=>true
+,p_max_length=>20
+,p_enable_filter=>true
+,p_filter_operators=>'C:S:CASE_INSENSITIVE:REGEXP'
+,p_filter_text_case=>'MIXED'
+,p_filter_exact_match=>true
+,p_filter_lov_type=>'DISTINCT'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_readonly_condition_type=>'ALWAYS'
+,p_readonly_for_each_row=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041017Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806314742464703)
+,p_name=>'COURSE_ID'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'COURSE_ID'
+,p_data_type=>'NUMBER'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_HIDDEN'
+,p_heading=>'Course Id'
+,p_display_sequence=>30
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'Y')).to_clob
+,p_use_as_row_header=>false
+,p_is_primary_key=>true
+,p_include_in_export=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209040936Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806630412464706)
+,p_name=>'COURSE_TITLE'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'COURSE_TITLE'
+,p_data_type=>'VARCHAR2'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_TEXT_FIELD'
+,p_heading=>'Course Title'
+,p_heading_alignment=>'LEFT'
+,p_display_sequence=>60
+,p_value_alignment=>'LEFT'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'trim_spaces', 'BOTH')).to_clob
+,p_is_required=>true
+,p_max_length=>150
+,p_enable_filter=>true
+,p_filter_operators=>'C:S:CASE_INSENSITIVE:REGEXP'
+,p_filter_text_case=>'MIXED'
+,p_filter_exact_match=>true
+,p_filter_lov_type=>'DISTINCT'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_readonly_condition_type=>'ALWAYS'
+,p_readonly_for_each_row=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041033Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806978523464709)
+,p_name=>'GRADE'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'GRADE'
+,p_data_type=>'VARCHAR2'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_TEXT_FIELD'
+,p_heading=>'Grade'
+,p_heading_alignment=>'LEFT'
+,p_display_sequence=>90
+,p_value_alignment=>'LEFT'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'trim_spaces', 'BOTH')).to_clob
+,p_is_required=>false
+,p_max_length=>5
+,p_enable_filter=>true
+,p_filter_operators=>'C:S:CASE_INSENSITIVE:REGEXP'
+,p_filter_text_case=>'MIXED'
+,p_filter_exact_match=>true
+,p_filter_lov_type=>'DISTINCT'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_readonly_condition_type=>'ALWAYS'
+,p_readonly_for_each_row=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041125Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135807143484464711)
+,p_name=>'IS_ELIGIBLE'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'IS_ELIGIBLE'
+,p_data_type=>'VARCHAR2'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_SELECT_LIST'
+,p_heading=>'Eligible?'
+,p_heading_alignment=>'LEFT'
+,p_display_sequence=>110
+,p_value_alignment=>'LEFT'
+,p_is_required=>false
+,p_lov_type=>'STATIC'
+,p_lov_source=>'STATIC:Eligible ;Y,Not Eligibke;N'
+,p_lov_display_extra=>true
+,p_lov_display_null=>true
+,p_lov_null_text=>'Not Reviewed'
+,p_enable_filter=>true
+,p_filter_operators=>'C:S:CASE_INSENSITIVE:REGEXP'
+,p_filter_text_case=>'MIXED'
+,p_filter_exact_match=>true
+,p_filter_lov_type=>'LOV'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_updated_on=>wwv_flow_imp.dz('20261209041321Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135807020064464710)
+,p_name=>'IS_PASS_FAIL'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'IS_PASS_FAIL'
+,p_data_type=>'VARCHAR2'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_TEXT_FIELD'
+,p_heading=>'Is Pass Fail'
+,p_heading_alignment=>'LEFT'
+,p_display_sequence=>100
+,p_value_alignment=>'LEFT'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'trim_spaces', 'BOTH')).to_clob
+,p_is_required=>true
+,p_max_length=>1
+,p_enable_filter=>true
+,p_filter_operators=>'C:S:CASE_INSENSITIVE:REGEXP'
+,p_filter_text_case=>'MIXED'
+,p_filter_exact_match=>true
+,p_filter_lov_type=>'DISTINCT'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_readonly_condition_type=>'ALWAYS'
+,p_readonly_for_each_row=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041125Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806896788464708)
+,p_name=>'MANDATORY_FEES_PAID'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'MANDATORY_FEES_PAID'
+,p_data_type=>'NUMBER'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_NUMBER_FIELD'
+,p_heading=>'Mandatory Fees Paid'
+,p_heading_alignment=>'RIGHT'
+,p_display_sequence=>80
+,p_value_alignment=>'RIGHT'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_is_required=>true
+,p_enable_filter=>true
+,p_filter_lov_type=>'NONE'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_readonly_condition_type=>'ALWAYS'
+,p_readonly_for_each_row=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041125Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_region_column(
+ p_id=>wwv_flow_imp.id(22135806746494464707)
+,p_name=>'TUITION_PAID'
+,p_source_type=>'DB_COLUMN'
+,p_source_expression=>'TUITION_PAID'
+,p_data_type=>'NUMBER'
+,p_session_state_data_type=>'VARCHAR2'
+,p_is_query_only=>false
+,p_item_type=>'NATIVE_NUMBER_FIELD'
+,p_heading=>'Tuition Paid'
+,p_heading_alignment=>'RIGHT'
+,p_display_sequence=>70
+,p_value_alignment=>'RIGHT'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_is_required=>true
+,p_enable_filter=>true
+,p_filter_lov_type=>'NONE'
+,p_use_as_row_header=>false
+,p_enable_sort_group=>true
+,p_enable_control_break=>true
+,p_enable_hide=>true
+,p_is_primary_key=>false
+,p_duplicate_value=>true
+,p_include_in_export=>true
+,p_readonly_condition_type=>'ALWAYS'
+,p_readonly_for_each_row=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209041125Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_interactive_grid(
+ p_id=>wwv_flow_imp.id(22135806233722464702)
+,p_internal_uid=>22135806233722464702
+,p_is_editable=>true
+,p_edit_operations=>'u'
+,p_lost_update_check_type=>'VALUES'
+,p_lazy_loading=>false
+,p_requires_filter=>false
+,p_select_first_row=>true
+,p_fixed_row_height=>true
+,p_pagination_type=>'SCROLL'
+,p_show_total_row_count=>true
+,p_show_toolbar=>true
+,p_enable_save_public_report=>false
+,p_enable_subscriptions=>true
+,p_enable_flashback=>true
+,p_define_chart_view=>true
+,p_enable_download=>true
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>true
+,p_fixed_header=>'PAGE'
+,p_show_icon_view=>false
+,p_show_detail_view=>false
+,p_updated_on=>wwv_flow_imp.dz('20261209040850Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_ig_report(
+ p_id=>wwv_flow_imp.id(22135894912261468848)
+,p_interactive_grid_id=>wwv_flow_imp.id(22135806233722464702)
+,p_static_id=>'primary'
+,p_type=>'PRIMARY'
+,p_default_view=>'GRID'
+,p_show_row_number=>false
+,p_settings_area_expanded=>true
+,p_updated_on=>wwv_flow_imp.dz('20261209040850Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_ig_report_view(
+ p_id=>wwv_flow_imp.id(22135895063137468849)
+,p_report_id=>wwv_flow_imp.id(22135894912261468848)
+,p_view_type=>'GRID'
+,p_stretch_columns=>true
+,p_srv_exclude_null_values=>false
+,p_srv_only_display_columns=>true
+,p_edit_mode=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22134240664818780330)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>0
+,p_column_id=>wwv_flow_imp.id(22135807284387464712)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135895539365468850)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>1
+,p_column_id=>wwv_flow_imp.id(22135806314742464703)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135896462102468852)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>2
+,p_column_id=>wwv_flow_imp.id(22135806466713464704)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135897330638468855)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>3
+,p_column_id=>wwv_flow_imp.id(22135806500192464705)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135898236114468857)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>4
+,p_column_id=>wwv_flow_imp.id(22135806630412464706)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135899118940468858)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>5
+,p_column_id=>wwv_flow_imp.id(22135806746494464707)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135900073730468860)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>6
+,p_column_id=>wwv_flow_imp.id(22135806896788464708)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135900904546468862)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>7
+,p_column_id=>wwv_flow_imp.id(22135806978523464709)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135901896544468864)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>8
+,p_column_id=>wwv_flow_imp.id(22135807020064464710)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_ig_report_column(
+ p_id=>wwv_flow_imp.id(22135902791133468866)
+,p_view_id=>wwv_flow_imp.id(22135895063137468849)
+,p_display_seq=>9
+,p_column_id=>wwv_flow_imp.id(22135807143484464711)
+,p_is_visible=>true
+,p_is_frozen=>false
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(22135807950189464719)
+,p_plug_name=>'Decision'
+,p_static_id=>'decision'
+,p_title=>'Decision'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>70
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_display_condition_type=>'VAL_OF_ITEM_IN_COND_EQ_COND2'
+,p_plug_display_when_condition=>'P8_IS_PENDING'
+,p_plug_display_when_cond2=>'Y'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261209042056Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042056Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(66273265119559970029)
+,p_name=>'Documents'
+,p_static_id=>'documents'
+,p_title=>'Documents'
+,p_template=>4075786578761660127
+,p_display_sequence=>60
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT d.document_id,',
+'       INITCAP(REPLACE(d.document_type, ''_'', '' '')) AS document_type,',
+'       d.file_name,',
+'       DBMS_LOB.GETLENGTH(d.file_blob)              AS download,',
+'       d.uploaded_date,',
+'       (SELECT LISTAGG(c.course_code, '', '') WITHIN GROUP (ORDER BY c.course_code)',
+'          FROM document_course dc',
+'          JOIN course c ON c.course_id = dc.course_id',
+'         WHERE dc.document_id = d.document_id)       AS courses_covered',
+'  FROM claim_document d',
+' WHERE d.claim_id = :P8_CLAIM_ID',
+' ORDER BY d.uploaded_date'))
+,p_display_when_condition=>'P8_CLAIM_ID'
+,p_display_condition_type=>'ITEM_IS_NOT_NULL'
+,p_ajax_enabled=>'Y'
+,p_ajax_items_to_submit=>'P8_CLAIM_ID'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209041909Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22139700679500842331)
+,p_query_column_id=>6
+,p_column_alias=>'COURSES_COVERED'
+,p_column_display_sequence=>60
+,p_column_heading=>'Courses Covered'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22139698750340842328)
+,p_query_column_id=>1
+,p_column_alias=>'DOCUMENT_ID'
+,p_column_display_sequence=>10
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22139699013940842329)
+,p_query_column_id=>2
+,p_column_alias=>'DOCUMENT_TYPE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Document Type'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22139699859442842330)
+,p_query_column_id=>4
+,p_column_alias=>'DOWNLOAD'
+,p_column_display_sequence=>40
+,p_column_heading=>'Download'
+,p_column_format=>'DOWNLOAD:CLAIM_DOCUMENT:FILE_BLOB:DOCUMENT_ID::MIME_TYPE:FILE_NAME:UPLOADED_DATE::attachment:Download:'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22139699424095842329)
+,p_query_column_id=>3
+,p_column_alias=>'FILE_NAME'
+,p_column_display_sequence=>30
+,p_column_heading=>'File Name'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22139700291277842331)
+,p_query_column_id=>5
+,p_column_alias=>'UPLOADED_DATE'
+,p_column_display_sequence=>50
+,p_column_heading=>'Uploaded Date'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209041910Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(22125853988799156128)
+,p_name=>'Emp&Claim'
+,p_static_id=>'emp-claim'
+,p_title=>'Employee and Claim'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-AVPList--leftAligned'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT e.employee_id,',
+'       e.first_name || '' '' || e.last_name                  AS employee,',
+'       e.department,',
+'       m.first_name || '' '' || m.last_name                  AS manager,',
+'       INITCAP(REPLACE(c.status, ''_'', '' ''))                AS status,',
+'       c.school_name,',
+'       c.academic_term,',
+'       TO_CHAR(c.term_start_date, ''Mon DD, YYYY'') || '' to '' ||',
+'       TO_CHAR(c.term_end_date,   ''Mon DD, YYYY'')            AS term_dates,',
+'       TO_CHAR(c.submitted_date, ''Mon DD, YYYY'')           AS submitted,',
+'       c.purpose_statement,',
+'       c.decision_reason                                   AS latest_decision_or_question',
+'  FROM claim c',
+'  JOIN employee e      ON e.employee_id = c.employee_id',
+'  LEFT JOIN employee m ON m.employee_id = e.manager_id',
+' WHERE c.claim_id = :P8_CLAIM_ID'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2103943081508282569
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854698473156135)
+,p_query_column_id=>7
+,p_column_alias=>'ACADEMIC_TERM'
+,p_column_display_sequence=>70
+,p_column_heading=>'Academic Term'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854202500156131)
+,p_query_column_id=>3
+,p_column_alias=>'DEPARTMENT'
+,p_column_display_sequence=>30
+,p_column_heading=>'Department'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854126294156130)
+,p_query_column_id=>2
+,p_column_alias=>'EMPLOYEE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Employee'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854081788156129)
+,p_query_column_id=>1
+,p_column_alias=>'EMPLOYEE_ID'
+,p_column_display_sequence=>10
+,p_column_heading=>'Employee Id'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855030035156139)
+,p_query_column_id=>11
+,p_column_alias=>'LATEST_DECISION_OR_QUESTION'
+,p_column_display_sequence=>110
+,p_column_heading=>'Latest Decision Or Question'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854347916156132)
+,p_query_column_id=>4
+,p_column_alias=>'MANAGER'
+,p_column_display_sequence=>40
+,p_column_heading=>'Manager'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854994979156138)
+,p_query_column_id=>10
+,p_column_alias=>'PURPOSE_STATEMENT'
+,p_column_display_sequence=>100
+,p_column_heading=>'Purpose Statement'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854560860156134)
+,p_query_column_id=>6
+,p_column_alias=>'SCHOOL_NAME'
+,p_column_display_sequence=>60
+,p_column_heading=>'School Name'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854422843156133)
+,p_query_column_id=>5
+,p_column_alias=>'STATUS'
+,p_column_display_sequence=>50
+,p_column_heading=>'Status'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854863569156137)
+,p_query_column_id=>9
+,p_column_alias=>'SUBMITTED'
+,p_column_display_sequence=>90
+,p_column_heading=>'Submitted'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125854774246156136)
+,p_query_column_id=>8
+,p_column_alias=>'TERM_DATES'
+,p_column_display_sequence=>80
+,p_column_heading=>'Term Dates'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040448Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(22125853509955156124)
+,p_plug_name=>'Hidden Items'
+,p_static_id=>'hidden-items'
+,p_title=>'Hidden Items'
+,p_region_template_options=>'#DEFAULT#'
+,p_plug_template=>4504868307683981366
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261209040106Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040106Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(22125855837328156147)
+,p_name=>'PriorApprovals'
+,p_static_id=>'priorapprovals'
+,p_title=>'Prior Approvals This Benefits Year'
+,p_template=>4075786578761660127
+,p_display_sequence=>40
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT c.academic_term,',
+'       INITCAP(REPLACE(c.status, ''_'', '' '')) AS status,',
+'       c.approved_amount',
+'  FROM claim c',
+' WHERE c.employee_id = (SELECT employee_id FROM claim WHERE claim_id = :P8_CLAIM_ID)',
+'   AND c.claim_id   <> :P8_CLAIM_ID',
+'   AND c.status IN (''APPROVED_AWAITING_PAYMENT'', ''PAID'')',
+'   AND EXTRACT(YEAR FROM c.term_end_date) = tr_workflow.benefit_year(:P8_CLAIM_ID)',
+' ORDER BY c.term_end_date'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'No other approvals this benefits year.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261209040704Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040704Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125855929194156148)
+,p_query_column_id=>1
+,p_column_alias=>'ACADEMIC_TERM'
+,p_column_display_sequence=>10
+,p_column_heading=>'Academic Term'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040704Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125856169796156150)
+,p_query_column_id=>3
+,p_column_alias=>'APPROVED_AMOUNT'
+,p_column_display_sequence=>30
+,p_column_heading=>'Approved Amount'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040704Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(22125856002810156149)
+,p_query_column_id=>2
+,p_column_alias=>'STATUS'
+,p_column_display_sequence=>20
+,p_column_heading=>'Status'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261209040704Z')
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(22135808284073464722)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_imp.id(22135807950189464719)
+,p_button_name=>'APPROVE'
+,p_static_id=>'approve'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Approve'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261209042302Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042309Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(22135808385023464723)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(22135807950189464719)
+,p_button_name=>'DENY'
+,p_static_id=>'deny'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#:t-Button--danger'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Deny'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261209042302Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042329Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(22135808458789464724)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(22135807950189464719)
+,p_button_name=>'RETURN'
+,p_static_id=>'return'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Return'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261209042302Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042302Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(22135808105322464721)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(22135807950189464719)
+,p_button_name=>'Suggest_Eligibility'
+,p_static_id=>'suggest-eligibility'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Suggest Eligibility from Grades'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261209042302Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042302Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(22135809115548464731)
+,p_branch_name=>'Back to List'
+,p_branch_action=>'f?p=&APP_ID.:7:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>10
+,p_branch_condition_type=>'REQUEST_IN_CONDITION'
+,p_branch_condition=>'APPROVE, RETURN, DENY'
+,p_created_on=>wwv_flow_imp.dz('20261209043346Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043346Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(22135809274444464732)
+,p_branch_name=>'Stay on Claim'
+,p_branch_action=>'f?p=&APP_ID.:8:&SESSION.::&DEBUG.::P8_CLAIM_ID:&P8_CLAIM_ID.&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>20
+,p_created_on=>wwv_flow_imp.dz('20261209043432Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043432Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(22125853684189156125)
+,p_name=>'P8_CLAIM_ID'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(22125853509955156124)
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261209040106Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040106Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(22125853712499156126)
+,p_name=>'P8_IS_PENDING'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(22125853509955156124)
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261209040141Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040141Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(22135808072075464720)
+,p_name=>'P8_REASON'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(22135807950189464719)
+,p_prompt=>'Reason'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXTAREA'
+,p_cSize=>30
+,p_cHeight=>5
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'auto_height', 'N',
+  'character_counter', 'N',
+  'resizable', 'Y',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261209042134Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042134Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_computation(
+ p_id=>wwv_flow_imp.id(22125853893332156127)
+,p_computation_sequence=>10
+,p_computation_item=>'P8_IS_PENDING'
+,p_static_id=>'p8-is-pending'
+,p_computation_point=>'BEFORE_HEADER'
+,p_computation_type=>'QUERY'
+,p_computation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT CASE WHEN MAX(status) = ''PENDING_HR'' THEN ''Y'' ELSE ''N'' END',
+'  FROM claim',
+' WHERE claim_id = :P8_CLAIM_ID'))
+,p_created_on=>wwv_flow_imp.dz('20261209040239Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040239Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(22135808527114464725)
+,p_validation_name=>'ReasonRequired'
+,p_static_id=>'reasonrequired'
+,p_validation_sequence=>10
+,p_validation=>'P8_REASON'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Reason is required'
+,p_validation_condition=>'RETURN, DENY'
+,p_validation_condition_type=>'REQUEST_IN_CONDITION'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20261209042728Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209042728Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_da_event(
+ p_id=>wwv_flow_imp.id(22135807777716464717)
+,p_name=>'Save'
+,p_static_id=>'save'
+,p_event_sequence=>10
+,p_triggering_element_type=>'REGION'
+,p_triggering_region_id=>wwv_flow_imp.id(22135806118342464701)
+,p_bind_type=>'bind'
+,p_execution_type=>'IMMEDIATE'
+,p_bind_event_type=>'NATIVE_IG|REGION TYPE|interactivegridsave'
+,p_created_on=>wwv_flow_imp.dz('20261209041827Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209041827Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(22135807807586464718)
+,p_event_id=>wwv_flow_imp.id(22135807777716464717)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_static_id=>'native-refresh'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_imp.id(22125855162719156140)
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'maintain_pagination', 'N')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261209041827Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209041827Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(22135808863448464728)
+,p_process_sequence=>30
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Approve Claim'
+,p_static_id=>'approve-claim'
+,p_process_sql_clob=>'tr_workflow.hr_approve(:P8_CLAIM_ID, :APP_EMPLOYEE_ID, :P8_REASON);'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(22135808284073464722)
+,p_process_success_message=>'Claim Approved'
+,p_internal_uid=>22135808863448464728
+,p_created_on=>wwv_flow_imp.dz('20261209043110Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043110Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(22135807426681464714)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_region_id=>wwv_flow_imp.id(22135806118342464701)
+,p_process_type=>'NATIVE_IG_DML'
+,p_process_name=>'Courses - Save Interactive Grid Data'
+,p_static_id=>'courses-save-interactive-grid-data'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'lock_row', 'Y',
+  'prevent_lost_updates', 'Y',
+  'return_primary_keys_after_insert', 'Y',
+  'target_type', 'REGION_SOURCE')).to_clob
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>22135807426681464714
+,p_created_on=>wwv_flow_imp.dz('20261209040850Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209040850Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(22135809009371464730)
+,p_process_sequence=>50
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Deny Claim'
+,p_static_id=>'deny-claim'
+,p_process_sql_clob=>'tr_workflow.hr_deny(:P8_CLAIM_ID, :APP_EMPLOYEE_ID, :P8_REASON);'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(22135808385023464723)
+,p_process_success_message=>'Claim denied.'
+,p_internal_uid=>22135809009371464730
+,p_created_on=>wwv_flow_imp.dz('20261209043237Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043237Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(22135808941718464729)
+,p_process_sequence=>40
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Return Claim'
+,p_static_id=>'return-claim'
+,p_process_sql_clob=>'tr_workflow.hr_return(:P8_CLAIM_ID, :APP_EMPLOYEE_ID, :P8_REASON);'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(22135808458789464724)
+,p_process_success_message=>'CLAIM_ID, :APP_EMPLOYEE_ID, :P8_REASON);	Claim returned to the employee.'
+,p_internal_uid=>22135808941718464729
+,p_created_on=>wwv_flow_imp.dz('20261209043157Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043157Z')
+,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(22135808782465464727)
+,p_process_sequence=>20
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Suggest Eligibility'
+,p_static_id=>'suggest-eligibility'
+,p_process_sql_clob=>'	tr_workflow.set_eligibility_from_grades(:P8_CLAIM_ID);'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(22135808105322464721)
+,p_process_success_message=>'Eligibility suggested from grades. Review each course, then decide.'
+,p_internal_uid=>22135808782465464727
+,p_created_on=>wwv_flow_imp.dz('20261209043002Z')
+,p_updated_on=>wwv_flow_imp.dz('20261209043119Z')
 ,p_created_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
 ,p_updated_by=>'ARTREVINO4@BUFFS.WTAMU.EDU'
 );
